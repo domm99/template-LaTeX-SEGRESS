@@ -1,121 +1,594 @@
-%%
-% NYU Modern Formal Color Letterhead
-% LaTeX Template
-% Jan 2024
-%
-% Adapted from NYU letter Microsoft Word template
-% and Chris Hoofnagle's Berkeley letter template
-% https://www.overleaf.com/latex/templates/berkeley-2020-letterhead-4-color-formal-version/ryrsfvdsztpq
-% License: faculty and staff of New York University are free to use this template
-%%
+% =====================================================================
+%  Checklist SEGRESS (PRISMA 2020-inspired) per il mapping study
+%  Colonne: Section | PRISMA Item | Description | Location where reported
+% =====================================================================
+\documentclass[11pt]{article}
 
-\documentclass[12pt,a4paper]{letter} %this controls the paper style and font size
-\usepackage{float}
-\usepackage{graphicx} % necessary for logos
-\usepackage{lipsum} %you can delete this
-\usepackage{parskip} % for spacing
-\usepackage{geometry} % so that page 2> have 1" margins
-\usepackage{fancyhdr} % for fancy headers
-\usepackage{lastpage}
-\pagestyle{fancy}
-\renewcommand{\headrulewidth}{0pt}
-\fancyhead{} % footer for pages 2 on
-\lfoot{\footnotesize {\textit{Letter from \Who{} regarding ...}}} % Left footer
-\cfoot{} % Change for center footer
-\rfoot{\footnotesize Page \thepage\ of \pageref{LastPage}} % Right footer page #s
-\renewcommand{\footrulewidth}{0pt}
-
-
-%load NYU monsterrat font
-
-\usepackage[defaultfam,tabular,lining]{montserrat} %% Option 'defaultfam'
-%% only if the base font of the document is to be sans serif
 \usepackage[T1]{fontenc}
-\renewcommand*\oldstylenums[1]{{\fontfamily{Montserrat-TOsF}\selectfont #1}}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,landscape,margin=2cm]{geometry}
+\usepackage{array}
+\usepackage{longtable}   % la tabella può andare su più pagine
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage{caption}
 
-%Sender Information -- Edit this to fill in the header
-\newcommand{\Who}{Danilo Pianini} % Fill in your name here
-\newcommand{\Role}{Senior Assistant Professor} % Your title
-\newcommand{\Title}{Dr.} % Your title
-\newcommand{\Department}{Department of Computer Science and Engineering} % Your department
-\newcommand{\Affiliation}{Alma Mater Studiorum---Università di Bologna} % Your department
-\newcommand{\Address}{Via dell'Università, 50} % Your address
-\newcommand{\CityZip}{47521, Cesena (FC) Italy} % Your city, zip code, country, etc
-\newcommand{\Email}{E-mail: danilo.pianini@unibo.it} % Your email address
-\newcommand{\TEL}{Phone: +39 0547 338820} % Your phone number
-%\newcommand{\TELM}{Mobile: } % Do you dare put your mobile here? How about a fax?
-\newcommand{\URL}{https://www.unibo.it/sitoweb/danilo.pianini/en} % Your URL
+% Grigio delle righe alternate (come nel paper SEGRESS)
+\definecolor{segressgray}{gray}{0.88}
 
-%first page margins are different to accommodate the letterhead
+% Larghezze delle colonne fisse; la Description prende lo spazio che resta
+\newlength{\colsection}\setlength{\colsection}{2.8cm}
+\newlength{\colitem}   \setlength{\colitem}{1.7cm}
+\newlength{\colwhere}  \setlength{\colwhere}{4.0cm}
+\newlength{\coldesc}
 
-\topmargin=-1.1in % Moves the top margin; here it is a negative value to move the text up
-\textheight=9.5in % Total text height for this page
-\oddsidemargin=-10pt % Left margin; widened here with a negative value
-\textwidth=7in % Text width
-\let\raggedleft\raggedright % Makes the date appear on the left
+% ---------------------------------------------------------------------
+% Macro per le righe
+%   \SegSection{Nome sezione}{Scopo della sezione (in grassetto)}
+%   \SegItem{Nome item}{N. PRISMA}{Descrizione}{Dove è riportato}      -> riga bianca
+%   \SegItemGray{Nome item}{N. PRISMA}{Descrizione}{Dove è riportato}  -> riga grigia
+% ---------------------------------------------------------------------
+\newcommand{\SegSection}[2]{\textbf{#1} & & \textbf{#2} & \\}
+\newcommand{\SegItem}[4]{#1 & #2 & #3 & #4 \\}
+\newcommand{\SegItemGray}[4]{\rowcolor{segressgray} #1 & #2 & #3 & #4 \\}
 
 \begin{document}
 
-\begin{letter}{\textbf{RE:} Recommendation letter for SPACERAISE}
+\setlength{\coldesc}{\dimexpr\textwidth-\colsection-\colitem-\colwhere-8\tabcolsep\relax}
+\renewcommand{\arraystretch}{1.15}
 
-\begin{minipage}{0.37\textwidth}
-    \includegraphics[width=\textwidth]{images/DIP INFORMATICA-SCIENZA E INGEGNERIA_DISI_EN.png} % Replace "example-image" with your image file path
-\end{minipage}%
-\hfill
-\begin{minipage}{0.4\textwidth}
-    \small
-    \Title{} \textbf{\Who{}}\\
-    \Role{}    \vspace{0.05\textwidth} \\
-%    \Department{}\\
-%    \Affiliation{}\\
-    \scriptsize
-    \Address{}\\
-    \CityZip{}\\
-    \Email{}\\
-    \TEL{}\\
-    \URL{}\\
-\end{minipage}\label{fig:figure}
+{\small
+\begin{longtable}{%
+    >{\raggedright\arraybackslash}p{\colsection}
+    >{\raggedright\arraybackslash}p{\colitem}
+    p{\coldesc}
+    >{\raggedright\arraybackslash}p{\colwhere}}
 
-\vspace{10mm}
+\caption{SEGRESS checklist and location where each item is reported in the study.}
+\label{tab:segress}\\
+\toprule
+\textbf{Section} & \textbf{PRISMA Item} & \textbf{Description} & \textbf{Location where item is reported} \\
+\midrule
+\endfirsthead
 
-\opening{To Whom It May Concern,}
-I am pleased to recommend dr. Ruslan Shaiakhmetov for the SPACERAISE Summer Doctoral School program.
+\multicolumn{4}{l}{\itshape Table~\thetable{} (continued)}\\
+\toprule
+\textbf{Section} & \textbf{PRISMA Item} & \textbf{Description} & \textbf{Location where item is reported} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{4}{r}{\itshape Continued on next page}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+% ----------------------------- TITLE ---------------------------------
+\SegSection{Title}{
+Identify both the report topic and type of secondary study, 
+ potential readers can find the report.
+}
+
+\SegItemGray{Title}{1}{
+Identify the report as a systematic review, 
+ systematic mapping study, tertiary study, qualitative review, 
+ or mixed-methods review and specify the topic being reviewed. 
 %
-As his PhD supervisor at the University of Bologna,
-I have observed his progress in research and his commitment to advancing his knowledge and skills in computer science and engineering.
+Required for all review types.
+}{Title (p.~1)}
 
-Ruslan’s current work focuses on the development of a digital twin for a racing car in collaboration with Dallara Automobili.
-His research demonstrates his ability to tackle technically complex projects that combine robotics,
-simulation, and artificial intelligence.
+% ---------------------------- ABSTRACT -------------------------------
+\midrule
+\SegSection{Abstract}{
+Provide a summary of the entire report, 
+ so potential readers can easily assess its relevance.
+}
+
+\SegItemGray{Structured abstract}{2}{
+Provide a structured summary incl.:
+  Background (emphasizing the importance of this research), Objective, Methods, 
+  Results, Limitations (optional), Conclusion. 
+%  
+% Guidelines for constructing an abstract can be found in [6, Table 2] 
+%  and [5, Box 2] and are discussed in the SEGRESS Supplementary Material[3, Sec. 2.2]. 
+% 
+Required for all review types.
+}{...}
+
+% ---------------------------- INTRODUCTION -------------------------------
+\midrule
+\SegSection{Introduction}{
+Set context for the work.
+}
+
+\SegItemGray{Opening}{}{
+Introduce the larger problem the paper is targeting, 
+ lay out a broad context for the work, 
+ and highlight the importance of the work to a large audience. 
+% 
+In subsequent steps define the research area, 
+ establish a niche within the area (knowledge gap), 
+ and then focus on the niche.
+}{...}
+
+\SegItem{Rationale}{3}{
+Describe information the reader needs to understand the work the authors did,
+  why it is important, i.e., the rationale for the study 
+  (e.g., update, new topic area, new empirical results, 
+  mature topic having no previous systematic review) 
+  and how it contributes to the larger problem. 
+  %see explanation and example in [3, Sec. 2.3]. 
 %
-His contributions so far have been thorough and well-thought-out, particularly in the area of creating a virtual racer powered by AI.
+Required for all review types.
+}{...}
 
-He is motivated to expand his expertise further, particularly in applying artificial intelligence to solve real-world problems.
+\SegItemGray{Objectives}{4}{
+Specify the research questions, 
+ explaining how they contribute to the larger problem. 
+ %see [3, Sec. 2.4]. 
+% 
+Required for all review types.
+}{...}
+
+% ---------------------------- METHODS -------------------------------
+\midrule
+\SegSection{Methods}{
+Outline procedures you followed 
+ and resources you used to conduct your work.
+}
+
+\SegItemGray{Eligibility criteria}{5}{
+Use the study characteristics to define eligibility criteria 
+ based on the intervention or topic of interest.% [3, Sec. 3.1]. 
+% 
+Criteria used to restrict the search must be specified 
+ and justified (e.g., search start and end dates, language limitations, 
+ journal restrictions, publication restrictions).
 %
-I believe the SPACERAISE program would be an excellent fit for him,
-as it aligns well with his research focus.
+Specify how any existing systematic reviews and/or qualitative reviews on the topic of interest, 
+ found by the search process, will be used.
 %
-The hands-on and collaborative aspects of the program will provide Ruslan with valuable insights and experiences that will contribute to his development as a researcher.
-
-I am confident that Ruslan's participation in the program will be beneficial for both him and his peers.
+Required for all review types. 
 %
-He approaches his work with dedication and is always willing to learn from others,
-which makes him a valuable member of any academic or professional setting.
+Tertiary mapping studies investigating research trends must justify search restrictions, 
+ such as limiting inclusion to papers in high quality journals, 
+ in terms of the study RQs.
+}{...}
 
-Please feel free to contact me if you need any additional information.
+\SegItem{Information sources}{6}{
+Describe all information sources, databases, primary study references, 
+ and others (e.g., researchers) with search end dates. 
+% 
+% The Supplementary Material [3, Sec. 3.4] includes a checklist for reporting 
+%  the search process based on the PRISMA-S guide [7]. 
+% %
+% See [1] for guidelines for incorporating grey material. 
+%
+Required for all review types.  
+}{...}
 
-\vspace{0.1\textwidth}
+\SegItemGray{Search Strategy}{7}{
+Present full search strategy, including, as appropriate, electronic search strings, 
+ snowballing, manual search, finding unpublished materials,
+ and any method(s) used to assess achieved completeness. 
+% 
+If previous reviews exist, 
+ explain how they have contributed to the current search process. 
+% 
+% The Supplementary Material [3, Sec. 3.5] includes a checklist 
+%  for reporting the search process based on the PRISMA-S guide [7].
+%
+Required for all review types. 
+%
+Qualitative reviews should explain any search processes aimed at finding deviant cases 
+ and exceptions and any exploratory scoping of the literature.
+}{...}
 
-\hfill{}Sincerely, \Who
-% \includegraphics[]{} You can put an image of your signature here.
+\SegItem{Selection Process}{8}{
+State the process for selecting studies, 
+ including the specific phases of the selection process, 
+ the number of assessors per study, methods of handling disagreements, any tools used, 
+ and any methods of assessing agreement rates. %[3, Sec. 3.6]. 
+% 
+Required for all review types.
+%
+Qualitative studies should explain exclusions that relate to synthesis issues 
+ rather than eligibility criteria.
+}{...}
+
+\SegItemGray{Data Collection Process}{9}{
+Specify the method used to collect data from reports, 
+ including how many reviewers collected data from each report, 
+ whether they worked independently, 
+ any processes for obtaining or confirming data from study investigators, 
+ and, if applicable, details of automation tools used in the process.% [3, Sec. 3.7]. 
+% 
+Required for all review types. 
+%
+For qualitative reviews, 
+ indicate which areas of each primary study were analysed.
+}{...}
+
+\SegItem{Data items}{10a}{
+List, define and justify all outcomes for which data was sought, 
+ explaining their relationship to the research questions. %[3, Sec. 3.8]. 
+% 
+Required for all review types except mapping studies, 
+ because they do not analyse primary study outcomes.
+}{...}
+
+\SegItem{Data items}{10b}{
+List and define all non-outcome variables for which data was sought 
+ (e.g., participant and intervention characteristics, funding source).
+%
+Describe any assumptions made about any missing or unclear information. % [3, Sec. 3.9]. 
+%
+Required for all review types. 
+%
+For mapping studies define any classification systems used to categorize the data items 
+ and confirm how the data item relates to the research questions.
+}{...}
+
+\SegItemGray{Study Risk Of Bias Assessment}{11}{
+Specify the methods used to assess risk of bias in the included studies, 
+ including details of the tool(s) used, 
+ how many reviewers assessed each study and whether they worked independently, 
+ and, if applicable, details of automation tools used in the process. % [3, Sec. 3.10]. 
+% 
+This is optional for mapping studies, 
+ but required for all other review types.
+}{...}
+
+\SegItem{Effect Measures}{12}{
+Specify for each outcome the effect measure(s) (e.g., risk ratio, mean difference) 
+ used in the synthesis or presentation of results. % [3, Sec. 3.11]. 
+% 
+This is required for quantitative reviews and meta-analyses. 
+%
+It is sometimes reported by mapping studies, 
+ depending on the research questions (e.g., if the research question involves 
+ identifying the definitions of outcome metrics used in empirical studies). 
+% 
+It is not required for qualitative reviews.
+}{...}
+
+\SegItemGray{Analysis and Synthesis Methods}{13}{
+Quantitative SRs and qualitative reviews should report the methods used 
+ for synthesis of primary study outcomes. % [3, Sec. 3.12]. 
+% 
+Mapping studies should report the methods used 
+ to analyse primary study characteristics.
+}{...}
+
+\SegItemGray{Analysis and Synthesis Methods}{13a}{
+Describe the process used to decide which studies were eligible for each synthesis. %[3, Sec. 3.13].
+}{...}
+
+\SegItemGray{Analysis and Synthesis Methods}{13b}{
+Describe any methods required to prepare the data for presentation or synthesis, 
+ such as handling missing summary statistics, or data conversions. % [3, Sec. 3.14]. 
+% 
+Not required for mapping studies. 
+%
+Qualitative studies should describe the coding processes adopted 
+ and specify whether it was inductive 
+ (i.e., based on deriving the code from the raw textual data, 
+ which is typical for grounded theory analyses), 
+ or deductive (i.e., based on pre-existing themes or theories).  
+}{...}
+
+\SegItemGray{Analysis and Synthesis Methods}{13c}{
+Describe any methods used to tabulate 
+ or visually display results of individual studies and synthesis. % [3, Sec. 3.15]. 
+% 
+Required for all review types. 
+%
+For mapping studies describe the methods used to prepare tables, 
+ graphs and maps of study characteristics.
+}{...}
+
+\SegItemGray{Analysis and Synthesis Methods}{13d}{
+Describe any methods used to synthesize results  
+ and provide a rationale for the choice(s). %[3, Sec. 3.16]. 
+%
+Required for all types of review except mapping studies. 
+%
+If meta-analysis was performed, 
+ describe the model(s), method(s) to identify the presence and extent of heterogeneity,
+ and the software packages(s) used. 
+%
+Qualitative studies should, where necessary, identify constructs analyzed, 
+ explain how findings from different studies were compared, 
+ and specify how synthesized findings were validated.   
+}{...}
+
+\SegItemGray{Analysis and Synthesis Methods}{13e}{
+Describe any sensitivity analysis conducted 
+ to assess robustness of the synthesized results. % [3, Sec. 3.17]. 
+% 
+Formal procedures are available for quantitative synthesis and mixed-methods analysis, 
+ such as removing high influence data points. 
+% 
+For qualitative methods, 
+ this involves discussing the impact of any deviant cases 
+ and exceptions on the synthesized findings. 
+% 
+Not required for mapping studies.
+}{...}
+
+\SegItemGray{Analysis and Synthesis Methods}{13f}{
+Describe any methods used to explore possible causes 
+ of heterogeneity among study results. % [3, Sec. 3.18]. 
+% 
+Required for all types of review except mapping studies.
+}{...}
+
+\SegItem{Reporting Bias Assessment}{14}{
+Describe any methods used to assess risk of bias due to publication bias. %[3, Sec. 3.19]. 
+%
+Not required for mapping studies, 
+ or secondary studies investigating SE research practices 
+ rather than SE development and maintenance methods.
+}{...}
+
+\SegItemGray{Certainty Assessment}{15}{
+Describe methods used to assess certainty (or confidence) 
+ in the body of evidence for an outcome (e.g., GRADE). % [3, Sec. 3.20]. 
+% 
+Not required for mapping studies or secondary studies investigating SE research practices, 
+ but essential for all other review types.% See Section 3.3.3 and Section 5.1.3.
+}{...}
+
+% ---------------------------- RESULTS -------------------------------
+\midrule
+\SegSection{Results}{
+Results Communicate complex, quantitative 
+ and qualitative information in an easy to read manner.
+}
+
+\SegItemGray{Study selection}{16a}{
+Describe the results of the search and selection process, 
+ from the number of records identified in the search 
+ to the number of studies included in the review, 
+ ideally using a flow diagram. % [3, Sec. 4.1]. 
+% 
+Report agreement statistics, 
+ if collected.
+% 
+Required for all review types. 
+%
+Qualitative studies should describe any iteration between selection and synthesis.
+}{...}
+
+\SegItemGray{Study selection}{16b}{
+Cite studies that met many but not all inclusion criteria ('near-misses') 
+ and explain why they were excluded. % [3, Sec. 4.2]. 
+% 
+Optional for mapping studies,
+ required for all other review types. 
+% 
+Qualitative reviews should identify any eligible studies 
+ that were excluded from synthesis and justify the exclusions.
+}{...}
+
+\SegItem{}{[17-22]}{
+\emph{
+Reporting Style: 
+ If reporting syntheses (i.e., meta-analysis results or answers to research questions) 
+ obtained from different subgroups of primary studies or different research questions 
+ consider using an iterative reporting approach, 
+ keeping items 17 to 22 together for primary studies subgroups or specific research questions. 
+% 
+Note that, 
+ even if using an iterative style for reporting, 
+ it may be appropriate to report information that was obtained 
+ from every primary study in integrated tables. 
+% 
+The issue is that risk of bias among contributing primary studies will be different 
+ for different syntheses if they depend on different subsets of studies.
+}
+}{...}
+\SegItem{Study characteristics}{17}{
+Describe the characteristics of each included study, 
+ and provide citations. % [3, Sec. 4.3]. 
+% 
+Required for all review types.  
+}{...}
+
+\SegItemGray{Risk of Bias in Studies}{18}{
+Present data on the risk assessment for each study. % [3, Sec. 4.4].
+%
+Report agreement statistics. 
+%
+Optional for mapping studies but required for all other review types.
+}{...}
+
+\SegItem{Results of individual studies}{19}{
+For quantitative reviews, for all outcomes, 
+ present for each study: % [3, Sec. 4.5]: 
+ a) summary statistics for each group (where appropriate) and
+ b) an effect estimate and its precision (e.g., confidence/credible interval), 
+  ideally using structure tables or plots. 
+%  
+For qualitative reviews,
+ present the major findings from each study included in the synthesis. 
+% 
+Not usually required for mapping studies.
+}{...}
+
+\SegItemGray{Results of Analyses and Syntheses}{20}{
+Quantitative SRs and qualitative reviews 
+ should describe the results of their syntheses. % [3, Sec. 4.6].
+% 
+Mapping studies should report their
+ analyses of primary study characteristics.
+}{...}
+
+\SegItemGray{Results of Analyses and Syntheses}{20a}{
+Report each synthesis, 
+ briefly summarising the characteristics and risk of bias among contributing studies.% [3, Sec. 4.7]. 
+% 
+Required for all review types. 
+%
+For qualitative studies, define any derived themes, 
+ and focus on theory building and testing. 
+% 
+Provide appropriate quotations specifying the primary study 
+ from which the quotation was obtained, 
+ and whether it was produced by the study authors or individual study participants. 
+% 
+For mapping studies, 
+ discuss the maps and tables produced to address each research question.
+}{...}
+
+\SegItemGray{Results of Analyses and Syntheses}{20b}{
+Present results of all statistical syntheses conducted. %[3, Sec. 4.8]. 
+%
+If meta-analysis was performed, 
+ present for each analysis, 
+ the summary estimate and its precision (e.g., confidence/credible interval) 
+ and measures of statistical heterogeneity. 
+% 
+If comparing groups, 
+ describe the direction of the effect. 
+% 
+Only required for quantitative reviews.
+}{...}
+
+\SegItemGray{Results of Analyses and Syntheses}{20c}{
+Present results of all sensitivity analysis conducted 
+ to assess the robustness of the synthesized results. % [3, Sec. 4.9]. 
+% 
+Qualitative studies should discuss deviant cases 
+ and exceptions and should report any additional validation of qualitative models.
+}{...}
+
+\SegItemGray{Results of Analyses and Syntheses}{20d}{
+Present results of all investigations of possible causes 
+ of heterogeneity among study results. % [3, Sec. 4.10]. 
+%
+Not required for mapping studies.
+%
+Other review types should attempt to identify qualitative factors 
+ that might explain different primary study outcomes.
+}{...}
+
+\SegItem{Reporting Biases}{21}{
+Report results of assessing publication bias for each synthesis. % [3, Sec. 4.11]. 
+%
+For meta-analysis, 
+ report the heterogeneity among studies and provide funnel plots. 
+% 
+Not usually required for mapping studies or qualitative studies.
+}{...}
+
+\SegItemGray{Certainty of Evidence}{22}{
+Present assessment of certainty (or confidence) 
+ in the body of evidence for each reported finding. % [3, Sec. 4.12]. 
+% 
+Not required for mapping studies. 
+%
+Required for all other review types.
+}{...}
+
+% ---------------------------- DISCUSSION -------------------------------
+\midrule
+\SegSection{Discussion}{
+Turn data into knowledge 
+ (i.e., advice or recommendations for practitioners, academics, and educators), 
+ point out how your results provide novel understanding, challenge previous knowledge, 
+ or resolve persisting controversy answering questions raised in the Introduction.
+}
+
+\SegItemGray{Discussion}{23a}{
+Provide a general interpretation of the results in the context of other evidence. % [3, Sec. 5.2]. 
+%
+Where applicable compare review findings with other reviews on the same topic.
+%
+Required for all review types.
+}{...}
+
+\SegItemGray{Discussion}{23b}{
+Discuss any limitations of the evidence included in the review. %[3, Sec. 5.3]. 
+%
+Required for quantitative and qualitative reviews. 
+%
+Not required for mapping studies.
+}{...}
+
+\SegItemGray{Discussion}{23c}{
+Discuss any limitations of the review process used. %[3, Sec. 5.4]. 
+%
+Required for all reviews, 
+ but include only those issues that were not previously addressed as part 
+ of the description of the review process or when discussing the synthesis results.
+}{...}
+
+\SegItemGray{Discussion}{23d}{
+Discuss implications of the results for practice, 
+ policy and future research. % [3, Sec. 5.5]. 
+% 
+Required for all review types. 
+%
+For mapping studies,
+ only discussion of future research is relevant.
+}{...}
+
+\SegItem{Registration and Protocol}{24a}{
+Provide registration information for the review, 
+ including register name and registration number, 
+ or state that the review was not registered. %[3, Sec. 6.2]. 
+% 
+Guidelines for constructing an SR protocol can be found in the PRISMA-P statement. %[8]. 
+%
+Optional for all review types.
+}{...}
+
+\SegItem{Registration and Protocol}{24b}{
+Indicate where the review protocol can be accessed 
+ or state why no protocol is available. % [3, Sec. 6.3]. 
+%
+Optional for mapping studies, 
+ required for all other review types.
+}{...}
+
+\SegItem{Registration and Protocol}{24c}{
+Describe and explain any amendments to information 
+ provided at registration or in the protocol. % [3, Sec. 6.4]. 
+%
+Required for quantitative and qualitative review types, 
+ optional for mapping studies.
+}{...}
+
+\SegItemGray{Support}{25}{
+Describe sources of financial 
+ and non-financial support for the review 
+ and the role of the funders or sponsors of the review. % [3, Sec. 6.5].
+%
+Required for all review types.
+}{...}
+
+\SegItem{Competing Interests}{26}{
+Declare competing interests of the review authors. % [3, Sec. 6.6]. 
+%
+Required for all review types.
+}{...}
+
+\SegItemGray{Availability Of Data, Code and Other Materials}{27}{
+Report which of the following are publicly available 
+ and where they can be found (e.g., Zenodo, Figshare, Dryad): 
+ template data collection forms; 
+ data extracted from included studies; 
+ data used for all analyses; analytic code; 
+ any other materials used in the review or to produce the review 
+ (e.g., Rnw file if using R scripts or code chunks as analytic code). % [3, Sec. 6.7] [4]. 
+% 
+Optional but recommended for all review types.
+}{...}
 
 
-% \ps{P.S. Fiat Lux}
-
-% \cc{Carbon Copy 1\\Carbon Copy 2}
-
-% \encl{Memorandum} %for enclosures
-
-\end{letter}
+\end{longtable}
+}
 
 \end{document}
