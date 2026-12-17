@@ -1,1 +1,1 @@
-# statement-of-purpose-template-latex
+# SEGRESS Checklist Template for LaTeX
